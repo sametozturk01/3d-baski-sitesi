@@ -120,7 +120,10 @@ body {
 
 /* SAĞ Taraf (Buton) */
 .nav-right {
-  justify-self: end;
+  display: flex; /* Sihirli kod: İçindekileri yan yana dizer */
+  align-items: center; /* Dikey olarak ortalar */
+  gap: 1rem; /* İki buton arasına boşluk bırakır (yaklaşık 16px) */
+  justify-self: end; /* En sağa yaslar */
 }
 .nav-btn {
   display: flex;
@@ -334,6 +337,10 @@ body {
   
   /* Mobilde logoyu biraz büyütelim ki arada ezilmesin */
   .navbar-logo { height: 85px; } 
+
+    .nav-right {
+    gap: 0.5rem; /* Mobilde arayı biraz daraltalım */
+    }
   
   /* --- SAĞ BUTON (İletişim) --- */
   .btn-text { display: none; } /* Yazıyı gizle */
@@ -512,6 +519,15 @@ body {
     grid-template-columns: 1fr; /* Mobilde alt alta olsun */
     text-align: center;
     gap: 3rem;
+    .hero h1 { font-size: 2.5rem; }
+    .navbar-content { padding: 0 0.5rem; } /* Kenar boşluğunu biraz azalttık */
+  
+     /* Logoyu biraz küçültelim ki butonlara yer kalsın */
+    .navbar-logo { height: 50px; }
+  }
+
+  .nav-right {
+    gap: 1rem; /* Butonlar birbirine yapışmasın */
   }
   
   .experience-badge {
@@ -523,4 +539,127 @@ body {
   .stats-grid {
     text-align: left; /* Kutular sola yaslı kalsın */
   }
+
+  /* --- TÜM BUTONLAR İÇİN ORTAK AYAR (SOL ve SAĞ) --- */
+  /* Hem .nav-btn (Sağdakiler) hem .services-btn (Soldaki) için geçerli */
+  .nav-btn, .services-btn, .text-link {
+    display: flex;
+    flex-direction: column; /* İkonu üste, yazıyı alta al */
+    align-items: center;
+    justify-content: center;
+    background: transparent !important; /* Arka planı şeffaf yap */
+    border: none !important; /* Çerçeveyi kaldır */
+    box-shadow: none !important;
+    padding: 0;
+    width: auto !important; /* Genişlik serbest olsun */
+    height: auto !important;
+    gap: 3px; /* İkon ile yazı arası boşluk */
+  }
+
+  /* --- YAZILARI GÖSTER --- */
+  .btn-text, .link-text {
+    display: block !important; /* Yazıyı görünür yap */
+    font-size: 7px; /* Mobilde sığması için küçük font */
+    font-weight: 600;
+    text-transform: uppercase; /* Hepsi büyük harf olsun, şık durur */
+    letter-spacing: 0.5px;
+    color: var(--text-main); /* Yazı rengi */
+  }
+
+  /* --- İKON AYARLARI --- */
+  /* İkon boyutunu sabitleyelim */
+  .nav-btn svg, .link-icon {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    color: white; /* İkonlar beyaz */
+  }
+  
+  /* Trendyol butonu için özel renk */
+  .trendyol-btn .btn-text { color: #ff6b00; }
+  .trendyol-btn svg { color: #ff6b00; }
+  
+  /* WhatsApp butonu için özel renk */
+  .whatsapp-btn .btn-text { color: #25d366; }
+  .whatsapp-btn svg { color: #25d366; }
+}
+
+
+
+
+
+/* --- MARKETPLACE BAR (Güven Şeridi) --- */
+.marketplace-bar {
+  background: linear-gradient(90deg, #1a1a1a, #2a2a2a);
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Arkaya hafif turuncu parlama */
+.marketplace-bar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(255, 107, 0, 0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.bar-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.bar-text h3 {
+  margin: 0 0 0.5rem 0;
+  color: white;
+  font-size: 1.8rem;
+}
+
+.bar-text p {
+  color: #aaa;
+  margin: 0;
+}
+
+.shop-now-btn {
+  background: #ff6b00; /* Trendyol Turuncusu */
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.shop-now-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.4);
+}
+
+.trust-badges {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ccc;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
 }

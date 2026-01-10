@@ -5,10 +5,12 @@ export interface Product {
   image: string; // Resim yolu veya URL
   priceInfo?: string; // Opsiyonel fiyat bilgisi
   whatsappMessage: string; // Bu ürün için özel mesaj
+  trendyolLink?: string;
 
 }
 
 export const PHONE_NUMBER = "905349618911"; 
+export const TRENDYOL_LINK = "https://ty.gl/ql114agq9s6qr";
 
 export const services: Product[] = [
   {
@@ -39,6 +41,7 @@ export const services: Product[] = [
     image: "/groot.png",
     priceInfo: "250 TL'den başlıyan fiyatlarla",
     whatsappMessage: "Merhaba, Groot saksı siparişi vermek istiyorum.",
+    trendyolLink: "https://ty.gl/ql114agq9s6qr"
   }
 ];
 

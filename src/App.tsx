@@ -1,9 +1,9 @@
 import Hero from "./components/Hero";
 import ServiceCard from "./components/ServiceCard";
-// YENİ: About bileşenini buraya import ettik
 import About from "./components/About"; 
-import { MessageCircle, Package } from "lucide-react";
-import { PHONE_NUMBER, services } from "./data/products";
+import MarketplaceBar from "./components/MarketplaceBar";
+import { MessageCircle, Package, ShoppingBag } from "lucide-react";
+import { PHONE_NUMBER, services, TRENDYOL_LINK } from "./data/products";
 
 function App() {
   return (
@@ -12,13 +12,13 @@ function App() {
       <header className="navbar">
         <div className="navbar-content">
           
-          {/* SOL: Menü Linkleri */}
+          {/* SOL: Artık burası da BUTON oldu */}
           <nav className="nav-left">
-            <a href="#hizmetler" className="text-link">
-              {/* Mobilde görünecek ikon */}
-              <Package className="link-icon" size={24} />
-              {/* Masaüstünde görünecek yazı */}
-              <span className="link-text">Hizmetler & Ürünler</span>
+            <a href="#hizmetler" className="nav-btn services-btn">
+              {/* İkon boyutu diğerleriyle aynı (18) yapıldı */}
+              <Package size={18} /> 
+              {/* Class ismi 'btn-text' yapıldı ki mobilde gizlensin */}
+              <span className="btn-text">Hizmetler & Ürünler</span>
             </a>
           </nav>
 
@@ -29,12 +29,21 @@ function App() {
             </a>
           </div>
           
-          {/* SAĞ: İletişim Butonu */}
+          {/* SAĞ: İletişim ve Mağaza Butonları */}
           <div className="nav-right">
-            <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noreferrer" className="nav-btn">
+            
+            {/* 1. EKSİK OLAN PARÇA: Trendyol Butonunu Buraya Ekledik */}
+            <a href={TRENDYOL_LINK} target="_blank" rel="noreferrer" className="nav-btn trendyol-btn">
+              <ShoppingBag size={18} />
+              <span className="btn-text">Mağaza</span>
+            </a>
+
+            {/* 2. WhatsApp Butonu (Zaten vardı, class ekledik) */}
+            <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noreferrer" className="nav-btn whatsapp-btn">
               <MessageCircle size={18} />
               <span className="btn-text">İletişim</span>
             </a>
+
           </div>
 
         </div>
@@ -43,9 +52,12 @@ function App() {
       {/* Hero Alanı */}
       <Hero />
 
-      {/* YENİ: Biz Kimiz Bölümü Buraya Eklendi */}
+      {/* Biz Kimiz Bölümü */}
       <About />
 
+      {/* Güven Bandı */}
+      <MarketplaceBar />
+      
       {/* Hizmetler Grid */}
       <main className="main-content" id="hizmetler">
         <h2 className="section-title">Neler Yapıyoruz?</h2>
